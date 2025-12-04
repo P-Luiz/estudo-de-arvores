@@ -23,6 +23,9 @@ void exibir(no *aux,int *cont);
 void adicionar(Arvore *arvore, int num);
 
 //função para buscar um valor na arvore
-void buscar (Arvore *arvore, int num);
+int buscar (Arvore *arvore, int num);
+
+//função para remover um valor
+no *remover (no *aux, int num);
 
 #endif

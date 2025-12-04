@@ -53,7 +53,7 @@ void adicionar(Arvore *arvore, int num){
 }
 
 //função para buscar um valor na arvore
-void buscar (Arvore *arvore,int num){
+int buscar (Arvore *arvore,int num){
     no *aux  = arvore->raiz;
     int cont = 0;
     while(1){
@@ -64,23 +64,64 @@ void buscar (Arvore *arvore,int num){
             else{
                 printf(green"número %d encontrado em %d passos!\n"reset,num,cont);
             }
-            return;
+            return 1;
         }
         if(num < aux->dado){
             aux = aux->left;
             cont ++;
             if (aux == NULL){
                 printf(red"número não encontrado na arvore!\n"reset);
-                return;
+                return 0;
             }
         }
-        if(num > aux->dado){
+        else if(num > aux->dado){
             aux = aux->right;
             cont ++;
             if (aux == NULL){
                 printf(red"número não encontrado na arvore!\n"reset);
-                return;
+                return 0;
             }
         }
+    }
+}
+
+//função para remover um valor
+no *remover (no *aux, int num){
+    if (aux->dado == num){
+        // caso seja um nó folha
+        if(aux->left == NULL && aux-> right == NULL){
+            free(aux);
+            return NULL;
+        }
+        // caso seja um nó pai com 2 filhos
+        if(aux -> left != NULL && aux -> right != NULL){
+            no *temp = aux->left;
+            while(temp->right != NULL){
+                temp = temp -> right;
+            }
+            aux->dado = temp->dado;
+            aux -> left = remover(aux->left,temp->dado);
+            return aux;
+        }
+        //caso seja um nó pai com um filho
+        else{
+            no *aux2;
+            if (aux -> left != NULL && aux -> right == NULL){
+                aux2 = aux -> left;
+                free (aux);
+                return aux2;
+            }
+            else{
+                aux2 = aux -> right;
+                free(aux);
+                return aux2;
+            }
+        }
+    }
+    if (num < aux -> dado){
+        aux -> left = remover(aux->left,num);
+    }
+    if (num > aux ->dado){
+        aux -> right = remover(aux->right,num);
     }
 }

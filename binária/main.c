@@ -37,6 +37,26 @@ int main(){
                 adicionar(arvore,num);
                 break;
             case 3:
+                    if(arvore -> raiz == NULL){
+                        printf(red"a arvore esta vazia!\n"reset);
+                        break;
+                    }
+                    aux = arvore->raiz;
+                    cont = 1;
+                    while(1){
+                        exibir(aux,&cont);
+                        printf("qual número você quer remover?\n");
+                        scanf("%d",&num);
+                        cont = buscar(arvore,num);
+                        if (cont == 1){
+                            arvore->raiz = remover(arvore->raiz,num);
+                            printf(green"número : %d removido com sucesso!\n"reset,num);
+                            break;
+                        }
+                        else{
+                            printf(red"digite um número válido!\n"reset);
+                        }
+                    }
                 break;
             case 4:
                 if(arvore->raiz == NULL){
